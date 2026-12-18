@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export default function AdminLogin(){
+ const [passkey,setPasskey]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+ async function login(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({passkey})});const j=await r.json();if(!r.ok)throw new Error(j.error);location.href="/admin/dashboard";}catch(e){setError(e instanceof Error?e.message:"Login failed.");}finally{setBusy(false)}}
+ return <main className="min-h-screen bg-[#101014] text-[#f5f0e8] flex items-center justify-center p-6"><form onSubmit={login} className="w-full max-w-md border border-white/15 p-8 md:p-12"><img src="/frame-by-naived-logo.png" alt="Frame By Naived" className="w-40 h-auto mb-9"/><p className="eyebrow text-[#c6a66b]">PRIVATE STUDIO ACCESS</p><h1 className="serif text-5xl mt-5">Welcome back.</h1><p className="text-sm text-white/50 mt-3">FRAME BY NAIVED · ADMIN</p><label className="eyebrow block mt-10">Admin passkey<input autoFocus inputMode="numeric" className="field" type="password" required value={passkey} onChange={e=>setPasskey(e.target.value)} placeholder="Enter passkey"/></label><button disabled={busy} className="dark-button mt-9 w-full">{busy?"VERIFYING...":"UNLOCK DASHBOARD ↗"}</button><p role="alert" className="text-sm text-red-300 mt-4">{error}</p><a href="/" className="block mt-8 text-xs text-white/50">← Back to website</a></form></main>
+}
